@@ -15,6 +15,24 @@ Each example's Makefile includes `tools.mk`, which finds the toolchain: the comp
 when the examples are its submodule and its tools are built, or else an installed toolchain on `PATH` (m65compiler's
 `make install`), so a clone of this repository alone builds with `make` once `cc45` is on `PATH` (`M65_BIN` /
 `M65_LIB` choose other places).
+
+### Versions
+
+This repository has no version numbers of its own: it carries m65compiler's. `main` follows m65compiler's `main`
+and may use what its compiler and library added since the last release. Each m65compiler release `vX.Y.Z` is also
+a tag `vX.Y.Z` here, on the commit that release's `examples/` points at: the examples as they were built and
+tested with it. With an installed release of the toolchain, build that release's tag:
+
+```
+git clone https://github.com/CTalkobt/m65compiler-examples
+cd m65compiler-examples
+git checkout v1.7.0          # the release of the cc45 on your PATH (cc45 --version)
+make
+```
+
+(In an m65compiler checkout, `git checkout vX.Y.Z` and `git submodule update` give the same examples.) The first
+tag is `v1.7.0`, set on the history from before the examples moved here.
+
 These examples demonstrate different features of the m65compiler. [doc/examples](https://github.com/CTalkobt/M65Compiler/blob/main/doc/examples/README.md) shows each one's screen. `python3 examples/capture_screens.py` (from the project root, after building) remakes those pictures. Each example's folder has a short README: what it shows, its `make` targets, and a link to its section there.
 
 ## Available Examples
