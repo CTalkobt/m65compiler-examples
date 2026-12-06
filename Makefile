@@ -45,6 +45,7 @@ SUBDIRS = \
 	c/wget \
 	c/weather \
 	c/sshterm \
+	c/sshkeys \
 	c/map_decode \
 	c/tunes \
 	c/drums \
