@@ -14,8 +14,7 @@
 # with the disk mounted, and as MENU.
 
 ROOT = ../..
-BASIC45 = $(ROOT)/bin/basic45
-DISK45 = $(ROOT)/bin/disk45
+include $(ROOT:%/..=%)/tools.mk
 EX = ..
 
 DISKS = games.d81 demos.d81

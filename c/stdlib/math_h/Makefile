@@ -8,11 +8,7 @@
 #   make clean        Remove build artifacts
 
 ROOT = ../../../..
-CC45 = $(ROOT)/bin/cc45
-LN45 = $(ROOT)/bin/ln45
-STDLIB = $(ROOT)/lib/build/c45.lib
-INCLUDES = -I$(ROOT)/lib/include
-
+include $(ROOT:%/..=%)/tools.mk
 TESTS = test_min_max test_gcd_lcm
 TARGETS = $(addsuffix .prg,$(TESTS))
 

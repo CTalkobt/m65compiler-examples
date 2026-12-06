@@ -8,12 +8,7 @@
 #                     their pixels and status lines
 
 ROOT = ../../..
-CC45 = $(ROOT)/bin/cc45
-CA45 = $(ROOT)/bin/ca45
-LN45 = $(ROOT)/bin/ln45
-STDLIB = $(ROOT)/lib/build/c45.lib
-INCLUDES = -I$(ROOT)/lib/include
-
+include $(ROOT:%/..=%)/tools.mk
 TARGET = mandelbrot.prg
 OBJS = main.o45 mandel_asm.o45
 

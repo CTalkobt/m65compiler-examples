@@ -8,7 +8,7 @@
 #   make run          Build and run in xemu (if available)
 
 ROOT = ../../..
-CC45 = $(ROOT)/bin/cc45
+include $(ROOT:%/..=%)/tools.mk
 XEMU = xemu-xmega65
 
 TARGET = ext_tour.prg

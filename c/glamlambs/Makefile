@@ -13,12 +13,7 @@
 #   make run          Run in xemu with the disk in drive 8
 
 ROOT = ../../..
-CC45 = $(ROOT)/bin/cc45
-LN45 = $(ROOT)/bin/ln45
-DISK45 = $(ROOT)/bin/disk45
-TUNE45 = $(ROOT)/bin/tune45
-STDLIB = $(ROOT)/lib/build/c45.lib
-INCLUDES = -I$(ROOT)/lib/include
+include $(ROOT:%/..=%)/tools.mk
 XEMU = xemu-xmega65
 
 TARGET = glamlambs.prg

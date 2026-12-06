@@ -1,6 +1,21 @@
 # m65compiler Examples
 
-These examples demonstrate different features of the m65compiler. [doc/examples](../doc/examples/README.md) shows each one's screen. `python3 examples/capture_screens.py` (from the project root, after building) remakes those pictures. Each example's folder has a short README: what it shows, its `make` targets, and a link to its section there.
+## This repository
+
+These are the examples of [m65compiler](https://github.com/CTalkobt/M65Compiler), the MEGA65 C toolchain (cc45, ca45,
+ln45...), kept in a repository of their own ([#934](https://github.com/CTalkobt/M65Compiler/issues/934)) and used there as the git submodule `examples/`, pinned to the
+commit that its compiler and library build and test. In a clone of m65compiler:
+
+```
+git clone --recurse-submodules https://github.com/CTalkobt/M65Compiler     # or, in a clone made without it:
+git submodule update --init examples
+```
+
+Each example's Makefile includes `tools.mk`, which finds the toolchain: the compiler's tree around it (`bin/`, `lib/`)
+when the examples are its submodule and its tools are built, or else an installed toolchain on `PATH` (m65compiler's
+`make install`), so a clone of this repository alone builds with `make` once `cc45` is on `PATH` (`M65_BIN` /
+`M65_LIB` choose other places).
+These examples demonstrate different features of the m65compiler. [doc/examples](https://github.com/CTalkobt/M65Compiler/blob/main/doc/examples/README.md) shows each one's screen. `python3 examples/capture_screens.py` (from the project root, after building) remakes those pictures. Each example's folder has a short README: what it shows, its `make` targets, and a link to its section there.
 
 ## Available Examples
 

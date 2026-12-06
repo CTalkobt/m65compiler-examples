@@ -6,8 +6,7 @@
 #   make run          Build and run in xemu (if available)
 
 ROOT = ../../..
-BASIC45 = $(ROOT)/bin/basic45
-
+include $(ROOT:%/..=%)/tools.mk
 TARGET = menu.prg
 
 .PHONY: all clean run

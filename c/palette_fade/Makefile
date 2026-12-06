@@ -9,14 +9,9 @@
 #   make run          Build and run in xemu (if available)
 
 ROOT = ../../..
-CC45 = $(ROOT)/bin/cc45
-CA45 = $(ROOT)/bin/ca45
-LN45 = $(ROOT)/bin/ln45
-OBJDUMP = $(ROOT)/bin/objdump45
-CRT0 = $(ROOT)/lib/build/crt0_zp.o45
-STDLIB = $(ROOT)/lib/build/c45_zp.lib
-INCLUDES = -I$(ROOT)/lib/include
-
+include $(ROOT:%/..=%)/tools.mk
+CRT0 = $(M65_LIB)/crt0_zp.o45
+STDLIB = $(M65_LIB)/c45_zp.lib
 TARGET = palette_fade.prg
 DISASM_C = palette_fade.asm
 DISASM_ASM = palette_fade_asm.asm

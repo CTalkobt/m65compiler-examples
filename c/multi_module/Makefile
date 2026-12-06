@@ -12,12 +12,7 @@
 #   make run          Build and run in xemu (if available)
 
 ROOT = ../../..
-CC45 = $(ROOT)/bin/cc45
-LN45 = $(ROOT)/bin/ln45
-OBJDUMP = $(ROOT)/bin/objdump45
-STDLIB = $(ROOT)/lib/build/c45.lib
-INCLUDES = -I$(ROOT)/lib/include
-
+include $(ROOT:%/..=%)/tools.mk
 TARGET = program.prg
 SOURCES = main.c vec.c format.c
 OBJECTS = $(SOURCES:.c=.o45)

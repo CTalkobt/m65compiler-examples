@@ -8,11 +8,7 @@
 #   make run          Build and run in xemu (if available)
 
 ROOT = ../../..
-CC45 = $(ROOT)/bin/cc45
-LN45 = $(ROOT)/bin/ln45
-FONT45 = $(ROOT)/bin/font45
-STDLIB = $(ROOT)/lib/build/c45.lib
-INCLUDES = -I$(ROOT)/lib/include
+include $(ROOT:%/..=%)/tools.mk
 XEMU = xemu-xmega65
 
 TARGET = fonts.prg

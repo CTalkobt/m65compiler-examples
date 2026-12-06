@@ -6,11 +6,7 @@
 #   make run          Build and run in xemu (if available)
 
 ROOT = ../../..
-CC45 = $(ROOT)/bin/cc45
-LN45 = $(ROOT)/bin/ln45
-STDLIB = $(ROOT)/lib/build/c45.lib
-INCLUDES = -I$(ROOT)/lib/include
-
+include $(ROOT:%/..=%)/tools.mk
 TARGET = hello.prg
 
 .PHONY: all clean run

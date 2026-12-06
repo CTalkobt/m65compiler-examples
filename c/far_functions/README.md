@@ -8,4 +8,4 @@ make clean    Remove build artifacts
 make run      Run in xemu with the disk in drive 8
 ```
 
-More, and its screen: [doc/examples](../../../doc/examples/README.md#far_functions).
+More, and its screen: [doc/examples](https://github.com/CTalkobt/M65Compiler/blob/main/doc/examples/README.md#far_functions).

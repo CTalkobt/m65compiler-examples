@@ -10,4 +10,4 @@ make check        A test build: renders two views, checks the sums of
                   their pixels and status lines
 ```
 
-More, and its screen: [doc/examples](../../../doc/examples/README.md#mandelbrot).
+More, and its screen: [doc/examples](https://github.com/CTalkobt/M65Compiler/blob/main/doc/examples/README.md#mandelbrot).

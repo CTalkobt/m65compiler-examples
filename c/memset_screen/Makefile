@@ -1,9 +1,5 @@
 ROOT = ../../..
-CC45 = $(ROOT)/bin/cc45
-LN45 = $(ROOT)/bin/ln45
-STDLIB = $(ROOT)/lib/build/c45.lib
-INCLUDES = -I$(ROOT)/lib/include
-
+include $(ROOT:%/..=%)/tools.mk
 TARGET = memset_screen.prg
 
 .PHONY: all clean run
@@ -26,4 +22,4 @@ run: $(TARGET)
 	xemu-xmega65 -prg $(TARGET)
 
 inspect: $(TARGET)
-	$(ROOT)/bin/objdump45 -d $(TARGET)
+	$(OBJDUMP) -d $(TARGET)
