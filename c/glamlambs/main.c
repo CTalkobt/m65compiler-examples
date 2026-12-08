@@ -39,6 +39,14 @@
  */
 #include "glam.h"
 
+#ifdef DEMO
+/* the tests read the demo's state at $C0F0-$C0FC: the demo builds keep
+ * $C000-$CFFF out of their layout (the stack's top below it, and the
+ * overlays' region under the stack's share), as before every program had
+ * that RAM (m65compiler #1090) */
+#pragma cc45 stack_top(0xBFFF)
+#endif
+
 unsigned char clr[COLS * ROWS];
 /* the field's background (characters, colours: rows 1-23, columns 0-59),
  * made once, kept in bank 5 */
