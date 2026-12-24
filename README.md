@@ -151,3 +151,18 @@ This launches the example in the xemu-xmega65 emulator (if available).
 ## Emulator
 
 Examples can be executed using the **xemu-xmega65** emulator. The emulator allows you to see the program output and interact with MEGA65 hardware features.
+
+## Licence
+
+The examples are here to be copied: their code (the C, assembly and BASIC sources, headers, Makefiles and
+scripts) and their data are dedicated to the public domain under **CC0 1.0** ([LICENSE](LICENSE)). Take any of it
+into your own programs, under any terms, without credit. A program you build from it with the suite is yours to
+distribute as you choose: the library code the tools link into it is under the suite's runtime library exception
+(m65compiler's `COPYING.RUNTIME`, CTalkobt/M65Compiler#1213).
+
+Two files are other people's and keep their own terms:
+
+- `c/fonts/RussoOne-Regular.ttf`: the Russo One font, under the SIL Open Font License 1.1 (`c/fonts/OFL.txt`,
+  `c/fonts/PROVENANCE.md`).
+- `c/drums/samples/lucia_kit_013.mp3`: "Lucia Drum Kit #013" by bassimat (freesound.org), which its author dedicated
+  to the public domain under CC0 1.0 (`c/drums/samples/SOURCE.txt`).
