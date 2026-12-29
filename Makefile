@@ -31,6 +31,7 @@ SUBDIRS = \
 	c/fcm_graphics \
 	c/fonts \
 	c/tgi_demo \
+	c/vector_fonts \
 	c/tgi_images \
 	c/bob_demo \
 	c/bob_rrb \

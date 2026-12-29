@@ -23,6 +23,7 @@ DELAY = 2.5
 DELAYS = {
     "sprite_demo": 18.0,    # the fish on the line
     "fonts": 8.0,           # the paragraph typed, the highlight on the title
+    "vector_fonts": 6.0,    # the five lines drawn (each font loaded from the disk)
 }
 OUT = "doc/examples/images"
 
@@ -52,6 +53,7 @@ EXAMPLES = {
     "fcm_graphics": "examples/c/fcm_graphics/fcm_graphics.prg",
     "fonts": "examples/c/fonts/fonts.prg",
     "tgi_demo": "examples/c/tgi_demo/tgi_demo.prg",
+    "vector_fonts": ("examples/c/vector_fonts/vfdemo.prg", "examples/c/vector_fonts/vfdemo.d81"),
     "tgi_demo_640": "examples/c/tgi_demo/tgi_demo640.prg",
     "tgi_patterns": "examples/c/tgi_demo/tgi_patterns.prg",
     "tgi_patterns_640": "examples/c/tgi_demo/tgi_patterns640.prg",
