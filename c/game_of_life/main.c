@@ -1,6 +1,7 @@
-/* game_of_life — Conway's Game of Life on MEGA65
+/* game_of_life — Conway's Game of Life on the MEGA65 or the C64
  *
- * Runs on the MEGA65's 80x25 text screen (screen RAM at $0800). Each cell
+ * Runs on the MEGA65's 80x25 text screen (screen RAM at $0800), or the
+ * C64's 40x25 at $0400 (make MACHINE=c64). Each cell
  * is one character position: '*' for alive, ' ' for dead.
  *
  * Demonstrates: 2D arrays, nested loops, pointer arithmetic,
@@ -17,9 +18,17 @@
 
 #include <stdio.h>
 #include <string.h>
+#ifdef __C64__
+/* the C64 (make MACHINE=c64): its 40x25 screen at $0400 */
+#include <c64.h>
+#define WIDTH  40
+#define SCREEN_RAM  ((volatile unsigned char *)C64_SCREEN)
+#define VREG_BORDER VIC.border
+#define COLOR_MGREY COLOR_GRAY2
+#else
 #include <mega65.h>
-
 #define WIDTH  80
+#endif
 #define HEIGHT 25
 #define ALIVE  0x2A   /* '*' in PETSCII */
 #define DEAD   0x20   /* ' ' in PETSCII */
@@ -28,7 +37,7 @@
 static char grid[HEIGHT][WIDTH];
 static char next[HEIGHT][WIDTH];
 
-/* Screen RAM of the MEGA65's 80-column text mode */
+/* Screen RAM of the text mode (the MEGA65's 80 columns, the C64's 40) */
 volatile char *screen = (char *)SCREEN_RAM;
 
 static void clear_grid() {
@@ -139,15 +148,16 @@ int main() {
 
     /* Place some patterns */
     VREG_BORDER=COLOR_CYAN;
-    seed_r_pentomino(10, 38);
+    seed_r_pentomino(10, WIDTH / 2 - 2);
     VREG_BORDER=COLOR_MGREY;
     seed_glider(2, 2);
     VREG_BORDER=COLOR_GREEN;
-    seed_glider(3, 60);
+    seed_glider(3, WIDTH * 3 / 4);
     VREG_BORDER=COLOR_CYAN;
 
     /* Green text, then clear the screen: the KERNAL fills the whole colour
-     * RAM (80x25 = 2000 bytes, past $DC00 at $D800) with the text colour */
+     * RAM (on the MEGA65 80x25 = 2000 bytes, past $DC00 at $D800) with the
+     * text colour */
     putchar(0x1E);
     putchar(0x93);
     VREG_BORDER=COLOR_BLACK;

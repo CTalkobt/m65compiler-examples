@@ -4,6 +4,7 @@ Steps the border and background colours through a struct overlay on `$D020`/`$D0
 
 ```
 make              Build vic4_colors.prg
+make MACHINE=c64  The same for the C64 (MACHINE=c64u: a C64 Ultimate; make clean first)
 make clean        Remove build artifacts
 make run          Build and run in xemu (if available)
 ```

@@ -4,6 +4,7 @@ Multi-file project with shared header, separate compilation of 3 modules, and li
 
 ```
 make              Build program.prg
+make MACHINE=c64  The same for the C64 (MACHINE=c64u: a C64 Ultimate; make clean first)
 make clean        Remove build artifacts
 make disasm       Generate annotated disassembly listings
 make run          Build and run in xemu (if available)

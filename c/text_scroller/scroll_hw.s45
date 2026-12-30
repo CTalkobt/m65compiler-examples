@@ -20,8 +20,13 @@
 .global _color_ptr
 .global _fill_color
 
+#ifdef __C64__
+COLS = 40                   ; (the C64, make MACHINE=c64: its 40 x 25 screen)
+ptr  = $08                  ; a library scratch pointer ($02 is the 6502's Z)
+#else
 COLS = 80
 ptr  = $02                  ; base-page pointer (the program's private base page)
+#endif
 
 .data
 _scroll_ptr: .word 0        ; screen RAM address of the row to scroll

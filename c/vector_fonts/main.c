@@ -35,7 +35,11 @@ int main(void) {
     tgi_setcolor(TGI_COLOR_WHITE);
     for (i = 0; i < 4; i++) drawn += line(FILES[i], 0x100, 34 + 34 * i, LINES[i]);
     tgi_setcolor(TGI_COLOR_YELLOW);
+#ifdef __C64__
+    line("futural.vfn", 0x200, 190, "C64");     /* (make MACHINE=c64: the C64's hires screen) */
+#else
     line("futural.vfn", 0x200, 190, "MEGA65");
+#endif
 #ifndef VF_CHECK
     while (!kbhit()) ;
     cgetc();

@@ -21,7 +21,13 @@ static unsigned char passed, total;
 static void report(const char *name, const char *what, int ok) {
     total++;
     if (ok) passed++;
+#ifdef __C64__
+    /* (the C64's 40 columns: the name and the verdict) */
+    (void)what;
+    printf("%-21s %s\n", name, ok ? "ok" : "FAIL");
+#else
     printf("%-21s %-46s %s\n", name, what, ok ? "ok" : "FAIL");
+#endif
 }
 
 static char line[48];
@@ -170,17 +176,23 @@ static void tour_pure(void) {
 /* --- __zp ----------------------------------------------------------------- */
 
 /* EXT: __zp: in the program's base page, every access a 2-byte instruction */
+/* (the C64 leaves a file 4 bytes of them: a shorter history there) */
+#ifdef __C64__
+#define HN 2
+#else
+#define HN 4
+#endif
 __zp unsigned int ticks;
-static __zp unsigned char history[4] = {7, 7, 7, 7};
+static __zp unsigned char history[HN] = {7, 7};
 
 static void tour_zp(void) {
     unsigned char i;
     for (i = 0; i < 200; i++) {
         ticks += 3;
-        history[i & 3] = (unsigned char)ticks;
+        history[i & (HN - 1)] = (unsigned char)ticks;
     }
-    sprintf(line, "600 ticks counted, last bytes %u %u", history[2], history[3]);
-    report("__zp variables", line, ticks == 600 && history[3] == (600 & 0xff));
+    sprintf(line, "600 ticks counted, last bytes %u %u", history[HN - 2], history[HN - 1]);
+    report("__zp variables", line, ticks == 600 && history[HN - 1] == (600 & 0xff));
 }
 
 /* --- __cpu and __flags ------------------------------------------------- */
@@ -239,16 +251,29 @@ static void tour_jsr(void) {
 /* EXT: #pragma section: a section at an address of the program's choosing
  * (here free RAM just below the CPU stack's share); __section puts
  * variables there, one after another, initial values copied at startup */
+#ifdef __C64__
+/* (the C64: $C000, its free RAM; ln45 copies a section's initial values by
+ * the MEGA65's DMA, so here the squares are set when it runs) */
+#define FIXED_AT 0xC000
+#pragma section("FIXED", 0xC000)
+static __section("FIXED") unsigned char squares[5];
+#else
+#define FIXED_AT 0xAF00
 #pragma section("FIXED", 0xAF00)
 static __section("FIXED") const unsigned char squares[5] = { 0, 1, 4, 9, 16 };
+#endif
 static __section("FIXED") char note[6];
 
 static void tour_section(void) {
-    const volatile unsigned char *at = (const volatile unsigned char *)0xAF00;
+    const volatile unsigned char *at = (const volatile unsigned char *)FIXED_AT;
+#ifdef __C64__
+    unsigned char i;
+    for (i = 0; i < 5; i++) squares[i] = i * i;
+#endif
     strcpy(note, "here");
     sprintf(line, "squares at $%04x: %u %u %u, note at $%04x", (unsigned)squares, at[2], at[3], at[4],
             (unsigned)note);
-    report("#pragma section", line, (unsigned)squares == 0xAF00 && at[4] == 16 && strcmp((const char *)at + 5, "here") == 0);
+    report("#pragma section", line, (unsigned)squares == FIXED_AT && at[4] == 16 && strcmp((const char *)at + 5, "here") == 0);
 }
 
 /* --- __fastcall__ -------------------------------------------------------- */
