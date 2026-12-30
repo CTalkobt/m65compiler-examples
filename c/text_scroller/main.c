@@ -1,11 +1,12 @@
-/* text_scroller — MEGA65 horizontal text scroller
+/* text_scroller — a horizontal text scroller (the MEGA65 or the C64)
  *
  * Demonstrates mixed C and assembly:
  *   - C:   string handling, game loop, scroll logic
  *   - ASM: hardware screen ops (DMA-free byte shifting, VSYNC, colour RAM)
  *
  * The message scrolls continuously across row 7 of the MEGA65's 80x25
- * text screen, between two banner rows (3 and 11).
+ * text screen (the C64's 40x25: make MACHINE=c64), between two banner rows
+ * (3 and 11).
  * Border colour cycles through a palette on each full scroll.
  * A ball (hardware sprite 0, through <sprites.h>) bounces between the banners, passing in
  * front of the text on one crossing and behind it on the next. The
@@ -29,10 +30,16 @@ extern char fill_color;
 
 /* Screen constants: the 80x25 text screen. Colour RAM rows 0-11 lie at
  * $D800-$DBBF; above $DC00 are the CIAs (unless CRAM2K is set), so the
- * colour rows used here stay below row 12. */
+ * colour rows used here stay below row 12. The C64 (make MACHINE=c64): its
+ * 40x25 screen at $0400. */
+#ifdef __C64__
+#define SCREEN  0x0400
+#define COLS    40
+#else
 #define SCREEN  0x0800
-#define COLRAM  0xD800
 #define COLS    80
+#endif
+#define COLRAM  0xD800
 #define ROWS    25
 #define SCROLL_ROW  7
 #define TOP_BANNER  3
@@ -67,7 +74,14 @@ static unsigned char ball_behind;
 
 static void ball_init(void) {
     sprite_init();                /* (sprite_done puts BASIC's sprite registers back) */
+#ifdef __C64__
+    /* (the VIC-II's sprite images are in its 16 KB bank, outside the
+     * character ROM it sees at $1000-$1FFF: the tape buffer's $0340) */
+    memcpy((void *)0x0340, ball, 64);
+    sprite_image(0, 0x0340UL);
+#else
     sprite_image(0, (unsigned long)(unsigned int)ball);
+#endif
     sprite_color(0, 7);           /* yellow */
     sprite_pos(0, (unsigned int)ball_x, (unsigned int)ball_y);
     sprite_show(0);
@@ -173,7 +187,7 @@ int main() {
     draw_banner(palette[pal_idx]);
 
     /* Title line */
-    cbm_gotoxy(33, 1);
+    cbm_gotoxy(COLS / 2 - 7, 1);    /* (centred: the title is 13 characters) */
     {
         const char *title = "text scroller";
         int t;

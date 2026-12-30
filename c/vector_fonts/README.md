@@ -5,6 +5,7 @@ program's disk with `tgi_load_vectorfont`, a line in each, then futural at text 
 
 ```
 make              Build vfdemo.prg and vfdemo.d81 (the program, four fonts and their COPYING)
+make MACHINE=c64  The same for the C64 (MACHINE=c64u: a C64 Ultimate; make clean first)
 make check        Build vfcheck.prg and vfcheck.d81 (no key: draws, then reports on the text screen)
 make clean        Remove build artifacts
 make run          Build and run in xemu with the disk in drive 8 (if available)

@@ -4,6 +4,7 @@ Classic hello world program that prints to console.
 
 ```
 make              Build hello.prg
+make MACHINE=c64  The same for the C64 (MACHINE=c64u: a C64 Ultimate; make clean first)
 make clean        Remove build artifacts
 make run          Build and run in xemu (if available)
 ```

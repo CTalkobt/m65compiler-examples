@@ -27,9 +27,20 @@ else
   endif
 endif
 
-CC45 = $(M65_BIN)cc45
-CA45 = $(M65_BIN)ca45
-LN45 = $(M65_BIN)ln45
+# MACHINE=c64 (or c64u: a C64 Ultimate, -DC64U) builds a portable example for
+# the C64 (cc45 --target=c64, the C64's library); the MEGA65 otherwise
+MACHINE ?= mega65
+ifeq ($(MACHINE),c64)
+  M65_TARGET = --target=c64
+else ifeq ($(MACHINE),c64u)
+  M65_TARGET = --target=c64 -DC64U
+else ifneq ($(MACHINE),mega65)
+  $(error MACHINE=$(MACHINE): mega65, c64 or c64u)
+endif
+
+CC45 = $(M65_BIN)cc45 $(M65_TARGET)
+CA45 = $(M65_BIN)ca45 $(M65_TARGET)
+LN45 = $(M65_BIN)ln45 $(filter --target=%,$(M65_TARGET))
 AR45 = $(M65_BIN)ar45
 DISK45 = $(M65_BIN)disk45
 TUNE45 = $(M65_BIN)tune45
@@ -37,4 +48,8 @@ FONT45 = $(M65_BIN)font45
 BASIC45 = $(M65_BIN)basic45
 OBJDUMP = $(M65_BIN)objdump45
 PACK45 = $(M65_BIN)pack45
-STDLIB = $(M65_LIB)/c45.lib
+ifeq ($(M65_TARGET),)
+  STDLIB = $(M65_LIB)/c45.lib
+else
+  STDLIB = $(M65_LIB)/c64/c64.lib
+endif

@@ -1,0 +1,10 @@
+# The games disk, games.d81 ("CC45 GAMES"): <program, relative to examples/> | <name on the disk> | <its line in the menu>
+# (a file with no menu line goes on the disk only: the music and the pictures a game loads)
+mega65/c/invaders/invaders.prg              | invaders     | invaders - a space invaders game
+mega65/c/rogue/rogue.prg                    | rogue        | rogue - a dungeon crawl
+mega65/c/hanger/hanger.prg                  | hanger       | hanger - hangman, six victims
+mega65/c/glamlambs/glamlambs.prg            | glamlambs    | glam lambs - a sheep makeover game
+mega65/c/glamlambs/glamlambs.ov1            | glamlambs.ov1 |
+mega65/c/glamlambs/glammusic.bin            | glammusic    |
+mega65/c/glamlambs/salon1.dat               | glamsalon    |
+mega65/c/glamlambs/salon2.dat               | glamsalon2   |

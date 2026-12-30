@@ -35,15 +35,35 @@ tag is `v1.7.0`, set on the history from before the examples moved here.
 
 These examples demonstrate different features of the m65compiler. [doc/examples](https://github.com/CTalkobt/M65Compiler/blob/main/doc/examples/README.md) shows each one's screen. `python3 examples/capture_screens.py` (from the project root, after building) remakes those pictures. Each example's folder has a short README: what it shows, its `make` targets, and a link to its section there.
 
+## Machines
+
+The toolchain builds for the MEGA65 and, with `cc45 --target=c64`, for the Commodore 64 and the C64 Ultimate
+(`-DC64U`: its extra SIDs, REU and turbo; [getting-started-c64.md](https://github.com/CTalkobt/M65Compiler/blob/main/doc/guide/getting-started-c64.md)).
+The examples are in three places:
+
+- **`c/`**: the portable examples. `make` builds them for the MEGA65, `make MACHINE=c64` for a C64,
+  `make MACHINE=c64u` for a C64 Ultimate; a few lines differ (`#ifdef __C64__`: the 40-column screen at `$0400`).
+- **`mega65/`** (`mega65/c/`, `mega65/basic/`, `mega65/asm/`, `mega65/disk/`): the examples that need the
+  MEGA65's own hardware: DMA and far memory, the VIC-IV's modes, audio DMA, Ethernet, code overlays, BASIC 65,
+  the 45GS02's instructions.
+- **`c64/`** (`c64/c/`): the C64's and the C64 Ultimate's own.
+
+| Example | Directory | MEGA65 | C64 | C64U |
+|---|---|:-:|:-:|:-:|
+| hello_world, hello_linked, multi_module, unit_convert, ext_tour, forth | `c/` | ✓ | ✓ | ✓ |
+| game_of_life, memset_screen, text_scroller, vic4_colors, vector_fonts | `c/` | ✓ | ✓ | ✓ |
+| stdlib/string_h, stdlib/stdlib_h, stdlib/ctype_h, stdlib/math_h | `c/` | ✓ | ✓ | ✓ |
+| sid_tunes (one SID on a C64; a C64 Ultimate's second SID adds three voices) | `c64/c/` | | ✓ | ✓ |
+| everything else below | `mega65/` | ✓ | | |
+
 ## Available Examples
 
-The examples are under `c/` (C), `basic/` and `asm/`. Most of them are also on one of two D81 disk images, each
-with a menu: the **games disk** and the **demos disk** below. The rest are built on their own (each network
-program makes a disk of its own).
+Most of the MEGA65's examples are also on one of two D81 disk images, each with a menu: the **games disk** and
+the **demos disk** below. The rest are built on their own (each network program makes a disk of its own).
 
 ### The disks
 
-- **disk/** - `make -C examples/disk` makes both from the lists `games.txt` and `demos.txt` (disk45 `create`/`add`/`validate`): `games.d81` ("CC45 GAMES") and `demos.d81` ("CC45 DEMOS"). On each, the menu is a basic45 program saved as `AUTOBOOT.C65`, so the MEGA65 runs it at start, and as `MENU`; a key `DLOAD`s an example. `make -C examples/disk run` starts xemu with the games disk, `run-demos` with the demos disk.
+- **disk/** - `make -C examples/mega65/disk` makes both from the lists `games.txt` and `demos.txt` (disk45 `create`/`add`/`validate`): `games.d81` ("CC45 GAMES") and `demos.d81` ("CC45 DEMOS"). On each, the menu is a basic45 program saved as `AUTOBOOT.C65`, so the MEGA65 runs it at start, and as `MENU`; a key `DLOAD`s an example. `make -C examples/mega65/disk run` starts xemu with the games disk, `run-demos` with the demos disk.
 
 ### On the games disk (games.d81)
 
@@ -98,7 +118,11 @@ program makes a disk of its own).
 - **mapped_overlays/** - Mapped overlays (`ln45 --overlay-map`) shown at work: the overlays stay in bank 5 (`MAPDEMO.OV1`) and a call points the window `$6000`-`$7FFF` at one with MAP, nothing copied. The program checks it four ways, from what the CPU sees and from what DMA reads in bank 5: each overlay runs at a window address MAP turns into its own place in bank 5; that byte is its code; a store through the window changes bank 5 and back; an overlay calling another gives up the window and gets it back.
 - **far_functions/** - `__far` functions: kept in bank 5 and run through the window `$6000`-`$7FFF`, with no pragma or option (ln45 packs each file's far code into the automatic overlays `far1`, `far2`, …, in `FARDEMO.OV1`). Only code goes far; data stays resident. Each line shows the overlay mapped when the call came back.
 - **stdlib/ctype_h/** - Character type examples for classification and conversion
-- **basic/c_routines/** - A BASIC 65 program (basic45 source with labels) calling C functions: `basic45 --link routines.c menu.bas`, `SYS {name}, a, x, y` and `RREG`.
+- **mega65/basic/c_routines/** - A BASIC 65 program (basic45 source with labels) calling C functions: `basic45 --link routines.c menu.bas`, `SYS {name}, a, x, y` and `RREG`.
+
+### The C64 and the C64 Ultimate (c64/)
+
+- **sid_tunes/** - A six-voice tune (tune45 text, `music.txt`) played by `<audio_tune.h>`, `tune_update` once a frame from the main loop (the raster polled: the C64 has no `__interrupt` handlers). Voices 1-3, SID 1's, are the whole tune on a stock C64 (`make`); built for a C64 Ultimate (`make MACHINE=c64u`), `sid_detect()` finds the SIDs its menu maps and voices 4-6 (harmony, a pad, an arpeggio) sound on the second. The screen shows the SIDs found and each voice's note. SPACE stops and starts it, RUN/STOP ends it; `make play` plays it on the PC.
 
 ### Network examples (not on a disk)
 
@@ -127,19 +151,26 @@ arguments from the BASIC line after `:REM` (`RUN "WGET" : REM HTTP://EXAMPLE.COM
 - **stdlib/string_h/** - String library examples (strlen, strcmp, strcpy, etc.)
 - **stdlib/stdlib_h/** - Standard library examples (atoi, itoa; gets / gets_s reading a typed line; ftoa, heapfree)
 - **stdlib/math_h/** - Math library examples (min/max, gcd/lcm)
-- **asm/zpcall_prototype.s45** - Prototype for zero-page calling convention
+- **mega65/asm/zpcall_prototype.s45** - Prototype for zero-page calling convention
 
 ## Building Examples
 
 ### Build all examples
 ```bash
-make -C examples all
+make -C examples all                 # the portable examples and mega65/, for the MEGA65
+make -C examples MACHINE=c64         # the portable examples and c64/, for the C64
+make -C examples MACHINE=c64u        # the same for a C64 Ultimate (-DC64U)
 ```
 
 ### Build a specific example
 ```bash
-make -C examples/<example>
+make -C examples/<example>                 # e.g. examples/c/game_of_life, examples/mega65/c/invaders
+make -C examples/c/game_of_life MACHINE=c64
 ```
+
+A program is built for one machine at a time: `make clean` before changing `MACHINE` (make does not see the
+change). `MACHINE` adds `--target=c64` (and `-DC64U`) to cc45, ca45 and ln45 and links the C64's library
+(`tools.mk`).
 
 ### Run an example
 Individual example directories contain Makefiles with a `run` target:
@@ -147,11 +178,13 @@ Individual example directories contain Makefiles with a `run` target:
 make -C examples/<example> run
 ```
 
-This launches the example in the xemu-xmega65 emulator (if available).
+This launches the example in the xemu-xmega65 emulator (if available); c64/'s examples start VICE's x64sc.
 
 ## Emulator
 
-Examples can be executed using the **xemu-xmega65** emulator. The emulator allows you to see the program output and interact with MEGA65 hardware features.
+The MEGA65's examples run in the **xemu-xmega65** emulator, which shows the program's output and lets you interact
+with the MEGA65's hardware. A C64 build runs in VICE (`x64sc -autostart prog.prg`; an REU or a second SID from its
+settings), on a C64 Ultimate or a real C64, or on a MEGA65 in its C64 mode.
 
 ## Licence
 
@@ -163,7 +196,7 @@ distribute as you choose: the library code the tools link into it is under the s
 
 Two files are other people's and keep their own terms:
 
-- `c/fonts/RussoOne-Regular.ttf`: the Russo One font, under the SIL Open Font License 1.1 (`c/fonts/OFL.txt`,
-  `c/fonts/PROVENANCE.md`).
-- `c/drums/samples/lucia_kit_013.mp3`: "Lucia Drum Kit #013" by bassimat (freesound.org), which its author dedicated
-  to the public domain under CC0 1.0 (`c/drums/samples/SOURCE.txt`).
+- `mega65/c/fonts/RussoOne-Regular.ttf`: the Russo One font, under the SIL Open Font License 1.1 (`mega65/c/fonts/OFL.txt`,
+  `mega65/c/fonts/PROVENANCE.md`).
+- `mega65/c/drums/samples/lucia_kit_013.mp3`: "Lucia Drum Kit #013" by bassimat (freesound.org), which its author dedicated
+  to the public domain under CC0 1.0 (`mega65/c/drums/samples/SOURCE.txt`).

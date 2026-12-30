@@ -4,6 +4,7 @@ Horizontal text scroller demonstrating mixed C and assembly (arguments through s
 
 ```
 make              Build scroller.prg
+make MACHINE=c64  The same for the C64 (MACHINE=c64u: a C64 Ultimate; make clean first)
 make clean        Remove build artifacts
 make run          Build and run in xemu (if available)
 ```
