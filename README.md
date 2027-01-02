@@ -53,6 +53,7 @@ The examples are in three places:
 | hello_world, hello_linked, multi_module, unit_convert, ext_tour, forth | `c/` | ✓ | ✓ | ✓ |
 | game_of_life, memset_screen, text_scroller, vic4_colors, vector_fonts | `c/` | ✓ | ✓ | ✓ |
 | stdlib/string_h, stdlib/stdlib_h, stdlib/ctype_h, stdlib/math_h | `c/` | ✓ | ✓ | ✓ |
+| colony_rescue (a scrolling rescue shooter) | `c64/c/` | | ✓ | ✓ |
 | sid_tunes (one SID on a C64; a C64 Ultimate's second SID adds three voices) | `c64/c/` | | ✓ | ✓ |
 | everything else below | `mega65/` | ✓ | | |
 
@@ -122,6 +123,7 @@ the **demos disk** below. The rest are built on their own (each network program 
 
 ### The C64 and the C64 Ultimate (c64/)
 
+- **colony_rescue/** - A horizontally scrolling rescue shooter: shoot down the raiders carrying off the colonists, catch them as they fall or land beside them, and fly them back to the base. A screen split by polling the raster (the score bar and scanner stay still while the playfield scrolls a pixel at a time), the VIC-II in bank 3 with a character set of ROM letters (`__c64_charrom`) and tiles of its own, all eight sprites with the collision register, three SID voices, joystick in port 2; 50 frames a second. A demo plays itself on the title screen. `mkart.py` makes the sprites and tiles from ASCII pictures.
 - **sid_tunes/** - A six-voice tune (tune45 text, `music.txt`) played by `<audio_tune.h>`, `tune_update` once a frame from the main loop (the raster polled: the C64 has no `__interrupt` handlers). Voices 1-3, SID 1's, are the whole tune on a stock C64 (`make`); built for a C64 Ultimate (`make MACHINE=c64u`), `sid_detect()` finds the SIDs its menu maps and voices 4-6 (harmony, a pad, an arpeggio) sound on the second. The screen shows the SIDs found and each voice's note. SPACE stops and starts it, RUN/STOP ends it; `make play` plays it on the PC.
 
 ### Network examples (not on a disk)

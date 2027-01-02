@@ -75,6 +75,7 @@ MEGA65 = \
 
 # the C64's and the C64 Ultimate's
 C64 = \
+	c64/c/colony_rescue \
 	c64/c/sid_tunes
 
 ifeq ($(MACHINE),mega65)
